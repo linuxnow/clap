@@ -4,6 +4,7 @@
 
 * [meters.h](include/clap/ext/draft/meters.h): new extension to let the plugin expose its meters (gain reduction, levels, ...) to the host, readable from any thread.
 * [param-units.h](include/clap/ext/draft/param-units.h): new draft extension to give, per parameter, a unit and a stable symbol that a host without the plugin's GUI can read as data.
+* [file-paths.h](include/clap/ext/draft/file-paths.h): new draft extension to let a host without the plugin's GUI list, read and set the file paths a plugin loads, such as an impulse response or a sample.
 
 # Changes in 1.2.11
 
