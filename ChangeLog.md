@@ -3,6 +3,7 @@
 ## Draft extensions
 
 * [meters.h](include/clap/ext/draft/meters.h): new extension to let the plugin expose its meters (gain reduction, levels, ...) to the host, readable from any thread.
+* [param-units.h](include/clap/ext/draft/param-units.h): new draft extension to give, per parameter, a unit and a stable symbol that a host without the plugin's GUI can read as data.
 
 # Changes in 1.2.11
 
