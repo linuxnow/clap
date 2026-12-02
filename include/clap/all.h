@@ -16,6 +16,7 @@
 #include "ext/draft/meters.h"
 #include "ext/draft/mini-curve-display.h"
 #include "ext/draft/octave-number.h"
+#include "ext/draft/panel-description.h"
 #include "ext/draft/params-origin.h"
 #include "ext/draft/param-hovered.h"
 #include "ext/draft/param-units.h"
