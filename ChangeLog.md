@@ -1,5 +1,7 @@
 # Changes in 1.2.12
 
+* [gui.h](include/clap/ext/gui.h): document answers already given in issues and discussions: set_scale() may be called again when the scale changes, it is not called for floating windows, request_show() before the GUI exists, what a floating window is, and the floating Wayland sequence
+
 ## Draft extensions
 
 * [meters.h](include/clap/ext/draft/meters.h): new extension to let the plugin expose its meters (gain reduction, levels, ...) to the host, readable from any thread.

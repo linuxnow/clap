@@ -43,6 +43,14 @@
 /// 2. Mouse drag -> new_size
 /// 3. clap_plugin_gui->adjust_size(new_size) -> working_size
 /// 4. clap_plugin_gui->set_size(working_size)
+///
+/// Floating windows:
+/// A floating window is created and owned by the plugin, which decides its size, its position and
+/// how it looks on the screen it is on. The host only tells it what to stay above, with
+/// set_transient(), and what to be called, with suggest_title(), and shows, hides and destroys it.
+/// The host never calls set_scale(), get_resize_hints(), adjust_size(), set_size() or set_parent()
+/// for it; the plugin reads the scale of the screen its window is on, and reacts when that changes.
+/// When the user closes it, the plugin calls clap_host_gui->closed().
 
 static CLAP_CONSTEXPR const char CLAP_EXT_GUI[] = "clap.gui";
 
@@ -65,6 +73,10 @@ static const CLAP_CONSTEXPR char CLAP_WINDOW_API_X11[] = "x11";
 
 // uses physical size
 // embed is currently not supported, use floating windows
+//
+// What a host does today for a floating Wayland window, which has no parent handle to pass:
+// create(CLAP_WINDOW_API_WAYLAND, true), suggest_title(), show(). It doesn't call set_transient(),
+// as there is no agreed way yet to pass a Wayland parent to the plugin.
 static const CLAP_CONSTEXPR char CLAP_WINDOW_API_WAYLAND[] = "wayland";
 
 #ifdef __cplusplus
@@ -145,6 +157,12 @@ typedef struct clap_plugin_gui {
    // then ignore the call.
    //
    // scale = 2 means 200% scaling.
+   //
+   // The host may call set_scale() again while the GUI exists, for example when the window moves
+   // to a screen with another scale. A plugin that returned true must redraw at the new scale.
+   //
+   // The host doesn't call set_scale() for a floating window, nor for a window api which uses
+   // logical size (cocoa, uikit). Such a window reads the scale of its own screen instead.
    //
    // Returns true if the scaling could be applied
    // Returns false if the call was ignored, or the scaling could not be applied.
@@ -228,6 +246,9 @@ typedef struct clap_host_gui {
 
    // Request the host to show the plugin gui.
    // Return true on success, false otherwise.
+   //
+   // If the GUI has not been created, the host may create it and then show it, or return false.
+   // Returning false is not an error; the plugin must not retry in a loop.
    // [thread-safe]
    bool(CLAP_ABI *request_show)(const clap_host_t *host);
 
