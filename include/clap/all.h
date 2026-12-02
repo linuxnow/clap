@@ -20,6 +20,7 @@
 #include "ext/draft/panel-description.h"
 #include "ext/draft/params-origin.h"
 #include "ext/draft/param-hovered.h"
+#include "ext/draft/param-display-hints.h"
 #include "ext/draft/param-units.h"
 #include "ext/draft/project-location.h"
 #include "ext/draft/resource-directory.h"

@@ -9,6 +9,7 @@
 * [file-paths.h](include/clap/ext/draft/file-paths.h): new draft extension to let a host without the plugin's GUI list, read and set the file paths a plugin loads, such as an impulse response or a sample.
 * [panel-description.h](include/clap/ext/draft/panel-description.h): new draft extension to let the plugin describe a compact panel of its parameters (sections, widget hints, visibility, meter and curve displays), so a host can draw it with its own widgets without the plugin's GUI.
 * [resource-hints.h](include/clap/factory/draft/resource-hints.h): new draft factory to let the plugin state, before any instance exists, its memory at rest and per voice, shared memory, threads it starts, disk streaming, sockets and activation time.
+* [param-display-hints.h](include/clap/ext/draft/param-display-hints.h): new draft extension to tell a host that draws its own controls how a parameter's value spreads over the control's travel (linear, log, stepped) and the smallest step the plugin resolves, without touching the parameter's domain.
 
 # Changes in 1.2.11
 
