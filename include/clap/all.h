@@ -4,6 +4,7 @@
 
 #include "factory/draft/plugin-invalidation.h"
 #include "factory/draft/plugin-state-converter.h"
+#include "factory/draft/resource-hints.h"
 
 #include "ext/draft/background-activation.h"
 #include "ext/draft/background-progress.h"
